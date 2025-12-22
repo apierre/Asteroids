@@ -24,8 +24,11 @@ def main():
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
 
+    # create two empty groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+
+    # Player class will now contain both groups
     Player.containers = (updatable, drawable)
     myPlayer = Player(x, y)
 
@@ -36,15 +39,19 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
-        screen.fill("black")
-        #myPlayer.update(dt)
-        #myPlayer.draw(screen)
-
+        # update all objects in the update group
         updatable.update(dt)
-        for draw in drawable:
-            draw.draw(screen)
+
+        screen.fill("black")
+
+        # draw all object in the drawable group
+        for obj in drawable:
+            obj.draw(screen)
+
         pygame.display.flip()
-        dt = py_Clock.tick(60)
+
+        # limit our framerate to 60 FPS
+        dt = py_Clock.tick(60) / 1000
 
 if __name__ == "__main__":
     main()
