@@ -8,7 +8,6 @@ def main():
     version = pygame.version.ver
     msg = f"Starting Asteroids with pygame version:  {version}"
     print(msg)
-    # print("Starting Asteroids with pygame version: 2.6.1")
     
     msg = f"Screen width: {SCREEN_WIDTH}"
     print(msg)
@@ -33,6 +32,7 @@ def main():
                 return
 
         screen.fill("black")
+        myPlayer.update(dt)
         myPlayer.draw(screen)
 
         pygame.display.flip()
