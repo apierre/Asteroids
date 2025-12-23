@@ -44,7 +44,7 @@ class Player(CircleShape):
         return
 
     def rotate(self, dt):
-        self.rotation = PLAYER_TURN_SPEED * dt
+        self.rotation += PLAYER_TURN_SPEED * dt
         return
 
     def move(self, dt):

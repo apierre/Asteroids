@@ -35,7 +35,7 @@ def main():
     AsteroidField.containers = (updatable)
 
     myPlayer = Player(x, y)
-    myAsteroidField = AsteroidField()
+    asteroid_field = AsteroidField()
 
     running = True
     while running:
