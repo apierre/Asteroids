@@ -52,7 +52,7 @@ def main():
 
         for obj in asteroids:
             if obj.collides_with(myPlayer):
-                log_event("Player hit")
+                log_event("player_hit")
                 msg = f"Game over!"
                 print(msg)
                 sys.exit()
