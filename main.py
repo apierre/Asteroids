@@ -19,7 +19,7 @@ def main():
     print(msg)
 
     pygame.init()
-    py_Clock = pygame.time.Clock()
+    clock = pygame.time.Clock()
 
     dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -51,8 +51,8 @@ def main():
         # update all objects in the update group
         updatable.update(dt)
 
-        for obj in asteroids:
-            if obj.collides_with(myPlayer):
+        for asteriod in asteroids:
+            if asteriod.collides_with(myPlayer):
                 log_event("player_hit")
                 msg = f"Game over!"
                 print(msg)
@@ -67,7 +67,7 @@ def main():
         pygame.display.flip()
 
         # limit our framerate to 60 FPS
-        dt = py_Clock.tick(60) / 1000
+        dt = clock.tick(60) / 1000
 
 if __name__ == "__main__":
     main()
