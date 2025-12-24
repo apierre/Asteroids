@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     version = pygame.version.ver
@@ -26,14 +27,16 @@ def main():
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
 
-    # create two empty groups
+    # create four empty groups
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (shots, updatable, drawable)
 
     myPlayer = Player(x, y)
     asteroid_field = AsteroidField()
@@ -48,14 +51,14 @@ def main():
         # update all objects in the update group
         updatable.update(dt)
 
-        screen.fill("black")
-
         for obj in asteroids:
             if obj.collides_with(myPlayer):
                 log_event("player_hit")
                 msg = f"Game over!"
                 print(msg)
                 sys.exit()
+
+        screen.fill("black")
 
         # draw all object in the drawable group
         for obj in drawable:
