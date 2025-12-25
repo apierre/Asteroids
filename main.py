@@ -51,13 +51,19 @@ def main():
         # update all objects in the update group
         updatable.update(dt)
 
-        for asteriod in asteroids:
-            if asteriod.collides_with(myPlayer):
+        for asteroid in asteroids:
+            if asteroid.collides_with(myPlayer):
                 log_event("player_hit")
                 msg = f"Game over!"
                 print(msg)
                 sys.exit()
-
+            
+            for shot in shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+    
         screen.fill("black")
 
         # draw all object in the drawable group
